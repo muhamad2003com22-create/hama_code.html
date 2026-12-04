@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060913" id="meta-theme-color" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CodeRek" />
+  <meta name="application-name" content="CodeRek" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <title>CodeRek — ڕێکخستن و کارپێکردنی کۆد</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='50%25' stop-color='%2322d3ee'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1020'/%3E%3Cpath d='M25 20L13 32l12 12M39 20l12 12-12 12M35 16l-6 32' fill='none' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Motion Graphics Opening Splash Intro -->
+  <div class="intro-splash" id="intro-splash" role="dialog" aria-modal="true" aria-label="AI Tech Motion Intro" dir="ltr">
+    <div class="intro-ambient-photo" aria-hidden="true"></div>
+    <div class="intro-cyber-grid" aria-hidden="true"></div>
+    <canvas class="intro-canvas" id="intro-canvas" aria-hidden="true"></canvas>
+
+    <div class="intro-stage">
+      <img src="assets/intro-hero.jpg" alt="AI TECH — AI & Tech Academy" class="intro-hero-img" />
+      <div class="intro-vignette" aria-hidden="true"></div>
+
+      <!-- Animated Top Header Banner ("سەری باس بەمۆشن گرافیک") -->
+      <div class="intro-top-header" dir="rtl">
+        <div class="intro-hud-wings" aria-hidden="true">
+          <span class="wing left"></span>
+          <span class="intro-live-pill">
+            <span class="intro-live-dot"></span>
+            <span class="intro-live-code" dir="ltr">SYSTEM ONLINE</span>
+          </span>
+          <span class="wing right"></span>
+        </div>
+        <h2 class="intro-kinetic-title" data-i18n="introTitle">ئەی ئای تیک • CodeRek</h2>
+        <p class="intro-kinetic-sub" data-i18n="introSub">ئەکادیمیای زیرەکی دەستکرد و پرۆگرامسازی</p>
+      </div>
+
+      <!-- Portal Aligned Rotating HUD Orbital Rings & Scan Beam -->
+      <div class="intro-portal-rings" aria-hidden="true">
+        <svg class="intro-hud-svg ring-outer" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="95" fill="none" stroke="rgba(56, 189, 248, 0.72)" stroke-width="1.6" stroke-dasharray="36 16 10 16" stroke-linecap="round" />
+        </svg>
+        <svg class="intro-hud-svg ring-ticks" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="89" fill="none" stroke="rgba(34, 211, 238, 0.45)" stroke-width="1.2" stroke-dasharray="2 7" />
+        </svg>
+        <svg class="intro-hud-svg ring-pulse" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="83" fill="none" stroke="rgba(186, 230, 253, 0.92)" stroke-width="2" stroke-dasharray="48 475" stroke-linecap="round" />
+        </svg>
+        <div class="intro-portal-sweep"></div>
+        <div class="intro-portal-scan"></div>
+      </div>
+
+      <!-- Synchronized Live Neon Plasma Loading Bar (0% -> 100%) -->
+      <div class="intro-loading-overlay" aria-hidden="true">
+        <div class="intro-hud-bar-track">
+          <div class="intro-hud-bar-fill" id="intro-bar-fill">
+            <span class="intro-hud-bar-spark"></span>
+          </div>
+        </div>
+        <div class="intro-hud-telemetry">
+          <span class="intro-phase-text" id="intro-phase" dir="auto">Initializing Motion Core...</span>
+          <span class="intro-pct-badge" id="intro-pct">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" id="btn-intro-skip" class="intro-skip-btn" data-i18n="introSkip">تێپەڕاندن ›</button>
+  </div>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Minimal Clean Header -->
+    <header class="topbar">
+      <div class="brand-group" id="brand-group" role="button" tabindex="0">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect x="2" y="2" width="32" height="32" rx="10" fill="url(#logoGrad)" fill-opacity="0.14" stroke="url(#logoGrad)" stroke-width="1.5"/>
+            <path d="M14.5 12L8.5 18L14.5 24M21.5 12L27.5 18L21.5 24M19.5 10.5L16.5 25.5" stroke="url(#logoGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6366f1"/>
+                <stop offset="0.5" stop-color="#22d3ee"/>
+                <stop offset="1" stop-color="#10b981"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1 class="brand-name">CodeRek</h1>
+      </div>
+
+      <!-- 9 Language Tabs -->
+      <nav class="lang-pills" id="lang-pills" aria-label="Languages">
+        <button type="button" class="lang-pill active" data-lang="vb6">VB6</button>
+        <button type="button" class="lang-pill" data-lang="html">HTML</button>
+        <button type="button" class="lang-pill" data-lang="js">JS</button>
+        <button type="button" class="lang-pill" data-lang="css">CSS</button>
+        <button type="button" class="lang-pill" data-lang="json">JSON</button>
+        <button type="button" class="lang-pill" data-lang="php">PHP</button>
+        <button type="button" class="lang-pill" data-lang="sql">SQL</button>
+        <button type="button" class="lang-pill" data-lang="python">Python</button>
+        <button type="button" class="lang-pill" data-lang="xml">XML</button>
+      </nav>
+
+      <!-- Clean Utility Toggles -->
+      <div class="header-actions">
+        <button type="button" id="btn-install-app" class="icon-btn install-btn" hidden title="دابەزاندن وەک ئەپ (Web App)" data-i18n-title="installTitle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </button>
+
+        <button type="button" id="btn-ui-lang" class="icon-btn" title="گۆڕینی زمان">
+          <span id="ui-lang-label">EN</span>
+        </button>
+
+        <button type="button" id="btn-theme" class="icon-btn" title="تاریک / ڕووناک" data-i18n-title="themeTitle">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Focused Primary Action Bar -->
+    <section class="action-bar" aria-label="Actions">
+      <button type="button" id="btn-format" class="primary-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3Z"/>
+        </svg>
+        <span data-i18n="formatBtn">ڕێکخستنی کۆد</span>
+      </button>
+
+      <button type="button" id="btn-run" class="run-btn" title="کارپێکردن و تاقیکردنەوە" data-i18n-title="runTitle">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8 5.14v14l11-7-11-7z"/>
+        </svg>
+        <span data-i18n="runBtn">کارپێکردن (Run)</span>
+      </button>
+
+      <div class="settings-wrap">
+        <button type="button" id="btn-settings" class="icon-btn settings-trigger" title="ڕێکخستنەکان" data-i18n-title="settingsTitle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+          </svg>
+        </button>
+
+        <div class="settings-popover" id="settings-popover">
+          <label class="pop-row">
+            <span data-i18n="indentLabel">بۆشایی:</span>
+            <select id="opt-indent">
+              <option value="2">2 Spaces</option>
+              <option value="4" selected>4 Spaces</option>
+              <option value="tab">Tab</option>
+            </select>
+          </label>
+          <label class="pop-row">
+            <span data-i18n="caseLabel">وشەکان:</span>
+            <select id="opt-keyword-case">
+              <option value="smart" selected data-i18n="caseSmart">ستاندارد</option>
+              <option value="upper" data-i18n="caseUpper">گەورە (UPPER)</option>
+              <option value="preserve" data-i18n="casePreserve">وەک خۆی</option>
+            </select>
+          </label>
+          <label class="pop-row pop-toggle">
+            <span data-i18n="autoComplete">تەواوکەری زیرەک</span>
+            <input type="checkbox" id="opt-autocomplete" checked />
+          </label>
+          <div class="pop-actions">
+            <button type="button" id="btn-load-messy" class="mini-btn" data-i18n="loadMessyBtn">نموونەی تێکچوو</button>
+            <button type="button" id="btn-minify" class="mini-btn" data-i18n="minifyBtn">بچووککردنەوە</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clean Dual-Pane Workbench -->
+    <main class="workbench">
+      <!-- Input Editor Pane -->
+      <section class="pane pane-input" id="drop-zone">
+        <div class="pane-header">
+          <div class="pane-title-wrap">
+            <span class="pane-dot input-dot"></span>
+            <h2 class="pane-title" data-i18n="inputPaneTitle">کۆدی سەرەکی</h2>
+            <span class="detected-badge" id="detected-text">VB6</span>
+          </div>
+          <div class="pane-actions">
+            <button type="button" id="btn-paste" class="mini-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+              </svg>
+              <span data-i18n="pasteBtn">پەیست</span>
+            </button>
+            <button type="button" id="btn-clear" class="mini-btn danger">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+              </svg>
+              <span data-i18n="clearBtn">سڕینەوە</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="editor-stage" dir="ltr">
+          <div class="line-gutter" id="input-gutter" aria-hidden="true">1</div>
+          <div class="code-layer-wrap">
+            <pre class="code-highlight" id="input-highlight" aria-hidden="true"><code></code></pre>
+            <textarea
+              id="input-editor"
+              class="code-textarea"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              placeholder="// لێرە کۆد بنووسە یان پەیست بکە..."
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="pane-footer" dir="ltr">
+          <span id="input-cursor">Ln 1, Col 1</span>
+          <span class="diag-pill" id="input-diag"></span>
+        </div>
+      </section>
+
+      <!-- Output & Run Result Pane -->
+      <section class="pane pane-output" id="output-pane">
+        <div class="pane-header">
+          <div class="view-tabs" role="tablist">
+            <button type="button" class="view-tab active" data-view="code" role="tab" aria-selected="true" data-i18n="tabCode">کۆدی ڕێکخراو</button>
+            <button type="button" class="view-tab" data-view="run" id="tab-run" role="tab" aria-selected="false" data-i18n="tabRun">ئەنجامی ڕەن</button>
+          </div>
+          <div class="pane-actions">
+            <button type="button" id="btn-copy" class="mini-btn accent">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span data-i18n="copyBtn">کۆپی</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Formatted Code View -->
+        <div class="editor-stage output-view active" id="view-code" dir="ltr">
+          <div class="line-gutter" id="output-gutter" aria-hidden="true">1</div>
+          <div class="code-layer-wrap">
+            <pre class="code-highlight" id="output-highlight" aria-hidden="true"><code></code></pre>
+            <textarea
+              id="output-editor"
+              class="code-textarea"
+              readonly
+              spellcheck="false"
+              placeholder="// کۆدە ڕێکخراوەکە لێرە دەردەکەوێت..."
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Smart Run Result View -->
+        <div class="run-stage output-view" id="view-run">
+          <div class="run-header-bar">
+            <div class="run-meta-group">
+              <span class="run-badge" id="run-lang-badge">Ready</span>
+              <span class="run-time" id="run-time"></span>
+            </div>
+            <button type="button" id="btn-rerun" class="mini-btn accent">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5.14v14l11-7-11-7z"/>
+              </svg>
+              <span data-i18n="rerunBtn">دووبارە</span>
+            </button>
+          </div>
+          <div class="run-body" id="run-body">
+            <div class="run-empty" data-i18n="runEmptyHint">دوگمەی «کارپێکردن (Run)» دابگرە بۆ بینینی ئەنجامی کۆدەکەت.</div>
+          </div>
+        </div>
+
+        <div class="pane-footer" dir="ltr">
+          <span id="output-lines">0 lines</span>
+          <span class="status-pill" id="output-status">Ready</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Creator Attribution & Telegram Link -->
+    <footer class="creator-bar" id="creator-bar">
+      <div class="creator-info">
+        <span class="creator-dot" aria-hidden="true"></span>
+        <span class="creator-credit" data-i18n="creatorCredit">لەلایەن حەمە دروستکراوە.</span>
+      </div>
+      <a
+        href="https://t.me/IT_Kurd0"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="telegram-link"
+        id="telegram-link"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M21.944 4.667a1.5 1.5 0 0 0-1.6-.23L2.86 11.79a1.25 1.25 0 0 0 .08 2.34l4.53 1.47 1.73 5.26a1.1 1.1 0 0 0 1.88.4l2.53-2.55 4.46 3.29a1.45 1.45 0 0 0 2.28-.85l3.08-14.96a1.5 1.5 0 0 0-.486-1.523ZM9.74 16.43l-.55 3.11-1.26-3.83 9.75-7.44-7.94 8.16Z"/>
+        </svg>
+        <span data-i18n="telegramCta">جۆینی تێلیگرام بن بۆ زانیاری زیاتر</span>
+        <span class="tg-handle" dir="ltr">@IT_Kurd0</span>
+      </a>
+    </footer>
+
+    <!-- Minimal 3-Button Mobile Bottom Bar -->
+    <nav class="mobile-dock" id="mobile-dock" aria-label="Mobile Actions">
+      <button type="button" id="dock-format" class="dock-btn dock-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3Z"/>
+        </svg>
+        <span data-i18n="dockFormat">ڕێکخستن</span>
+      </button>
+
+      <button type="button" id="dock-run" class="dock-btn dock-run">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8 5.14v14l11-7-11-7z"/>
+        </svg>
+        <span data-i18n="dockRun">ڕەن</span>
+      </button>
+
+      <button type="button" id="dock-copy" class="dock-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        <span data-i18n="copyBtn">کۆپی</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Smart Autocomplete IntelliSense Popup -->
+  <div class="ac-popup" id="ac-popup" role="listbox" hidden dir="ltr">
+    <div class="ac-header">
+      <span class="ac-title" id="ac-header-lang">Suggestions</span>
+      <div class="ac-header-right">
+        <span class="ac-hint" data-i18n="acHint">Tab / کلیک</span>
+        <button type="button" id="ac-close" class="ac-close-btn" aria-label="Close">✕</button>
+      </div>
+    </div>
+    <div class="ac-list" id="ac-list"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/samples.js"></script>
+  <script defer src="js/highlighter.js"></script>
+  <script defer src="js/formatters/vb6.js"></script>
+  <script defer src="js/formatters/web.js"></script>
+  <script defer src="js/runner.js"></script>
+  <script defer src="js/autocomplete.js"></script>
+  <script defer src="js/intro.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
