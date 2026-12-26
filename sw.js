@@ -1,4 +1,4 @@
-const CACHE_NAME = 'coderek-pwa-v1';
+const CACHE_NAME = 'coderek-pwa-v9';
 
 const PRECACHE_ASSETS = [
   './',
@@ -15,6 +15,9 @@ const PRECACHE_ASSETS = [
   './js/formatters/web.js',
   './js/runner.js',
   './js/autocomplete.js',
+  './js/packet-tracer.js',
+  './js/packet-tracer-ui.js',
+  './js/win10.js',
   './js/intro.js',
   './js/app.js'
 ];

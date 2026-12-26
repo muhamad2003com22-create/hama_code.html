@@ -55,7 +55,20 @@
       installTitle: 'دابەزاندن وەک ئەپ (Web App)',
       creatorCredit: 'لەلایەن حەمە دروستکراوە.',
       telegramCta: 'جۆینی تێلیگرام بن بۆ زانیاری زیاتر',
-      toastInstalled: 'بە سەرکەوتوویی وەک وێب ئەپ دابەزێنرا!'
+      toastInstalled: 'بە سەرکەوتوویی وەک وێب ئەپ دابەزێنرا!',
+      ptToolSelect: 'هەڵبژاردن',
+      ptToolConnect: 'بەستن',
+      ptToolPdu: 'پینگ',
+      ptToolDelete: 'سڕینەوە',
+      ptLabLan: 'تاقیگەی ١: تۆڕی ناوخۆیی (Switch + PC)',
+      ptLabRouting: 'تاقیگەی ٢: ڕاوتەر (٢ تۆڕ)',
+      ptLabVlan: 'تاقیگەی ٣: VLAN 10 و 20',
+      ptLabDhcp: 'تاقیگەی ٤: سێرڤەری DHCP',
+      ptLabFix: 'تاقیگەی ٥: چاککردنی تۆڕ (تاقیکردنەوە)',
+      ptOpenConfig: 'کردنەوەی CLI / IP',
+      ptCatNetwork: 'ئامێرەکانی تۆڕ',
+      ptCatEnd: 'کۆمپیوتەر و سێرڤەر',
+      ptCatCables: 'کێبڵەکان'
     },
     en: {
       dir: 'ltr',
@@ -110,7 +123,20 @@
       installTitle: 'Install as Web App',
       creatorCredit: 'Created by Hama.',
       telegramCta: 'Join Telegram for more info',
-      toastInstalled: 'Installed as Web App!'
+      toastInstalled: 'Installed as Web App!',
+      ptToolSelect: 'Select',
+      ptToolConnect: 'Connect',
+      ptToolPdu: 'Ping PDU',
+      ptToolDelete: 'Delete',
+      ptLabLan: 'Lab 1: Simple LAN (Switch + PC)',
+      ptLabRouting: 'Lab 2: Router (2 Networks)',
+      ptLabVlan: 'Lab 3: VLAN 10 & 20',
+      ptLabDhcp: 'Lab 4: DHCP Server',
+      ptLabFix: 'Lab 5: Fix Broken Network',
+      ptOpenConfig: 'Open CLI / IP',
+      ptCatNetwork: 'Network Devices',
+      ptCatEnd: 'End Devices',
+      ptCatCables: 'Connections'
     }
   };
 

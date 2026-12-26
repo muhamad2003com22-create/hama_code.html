@@ -111,6 +111,8 @@
         <button type="button" class="lang-pill" data-lang="sql">SQL</button>
         <button type="button" class="lang-pill" data-lang="python">Python</button>
         <button type="button" class="lang-pill" data-lang="xml">XML</button>
+        <button type="button" class="lang-pill lang-pill-pt" data-lang="pt">Cisco PT</button>
+        <button type="button" class="lang-pill lang-pill-win10" data-lang="win10">Win 10</button>
       </nav>
 
       <!-- Clean Utility Toggles -->
@@ -189,6 +191,34 @@
             <button type="button" id="btn-minify" class="mini-btn" data-i18n="minifyBtn">بچووککردنەوە</button>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Ubuntu Linux Terminal Workspace -->
+    <section class="linux-workspace" id="linux-workspace" hidden aria-label="Ubuntu Linux Terminal" dir="ltr">
+      <div class="linux-shell">
+        <div class="linux-titlebar">
+          <div class="linux-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <span class="linux-title">hama@coderek: ~ (Ubuntu 24.04 LTS)</span>
+        </div>
+        <div class="linux-chips" id="linux-chips">
+          <button type="button" data-lcmd="neofetch">neofetch</button>
+          <button type="button" data-lcmd="ls -la">ls -la</button>
+          <button type="button" data-lcmd="ip a">ip a</button>
+          <button type="button" data-lcmd="uname -a">uname -a</button>
+          <button type="button" data-lcmd="df -h">df -h</button>
+          <button type="button" data-lcmd="free -m">free -m</button>
+          <button type="button" data-lcmd="help">help</button>
+        </div>
+        <pre class="linux-term-log" id="linux-term-log"></pre>
+        <form class="linux-term-form" id="linux-term-form">
+          <span class="linux-term-prompt" id="linux-term-prompt">hama@coderek:~$</span>
+          <input type="text" class="linux-term-input" id="linux-term-input" autocomplete="off" spellcheck="false" placeholder="ls -la / neofetch / cd projects / cat readme.txt" />
+        </form>
       </div>
     </section>
 
@@ -300,6 +330,155 @@
       </section>
     </main>
 
+    <!-- Cisco Packet Tracer Simulator Workspace (Student Edition) -->
+    <section class="pt-workspace" id="pt-workspace" hidden aria-label="Cisco Packet Tracer Simulator">
+      <div class="pt-toolbar">
+        <div class="pt-tool-group" id="pt-tools" role="toolbar" aria-label="Canvas Tools">
+          <button type="button" class="pt-tool-btn active" data-tool="select">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 9-7 1-4 7-3-17z"/></svg>
+            <span data-i18n="ptToolSelect">هەڵبژاردن</span>
+          </button>
+          <button type="button" class="pt-tool-btn" data-tool="connect">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <span data-i18n="ptToolConnect">بەستن</span>
+          </button>
+          <button type="button" class="pt-tool-btn" data-tool="pdu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            <span data-i18n="ptToolPdu">پینگ</span>
+          </button>
+          <button type="button" class="pt-tool-btn danger" data-tool="delete">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            <span data-i18n="ptToolDelete">سڕینەوە</span>
+          </button>
+        </div>
+
+        <div class="pt-toolbar-right">
+          <select id="pt-lab-select" class="pt-lab-select" aria-label="Practice Labs">
+            <option value="lan" data-i18n="ptLabLan">Lab 1: Simple LAN (Switch + PC)</option>
+            <option value="routing" data-i18n="ptLabRouting">Lab 2: Router 2 Networks</option>
+            <option value="vlan" data-i18n="ptLabVlan">Lab 3: VLAN 10 &amp; 20</option>
+            <option value="dhcp" data-i18n="ptLabDhcp">Lab 4: DHCP Server</option>
+            <option value="troubleshoot" data-i18n="ptLabFix">Lab 5: Fix Broken Network</option>
+          </select>
+
+          <div class="pt-sim-switch" id="pt-sim-switch" role="group" aria-label="Simulation Mode">
+            <button type="button" class="pt-sim-mode active" data-mode="realtime">Realtime</button>
+            <button type="button" class="pt-sim-mode" data-mode="simulation">Simulation</button>
+          </div>
+
+          <button type="button" id="pt-btn-clear" class="mini-btn danger" data-i18n="clearBtn">سڕینەوە</button>
+        </div>
+      </div>
+
+      <div class="pt-canvas-shell" dir="ltr">
+        <div class="pt-canvas-banner">
+          <span class="pt-status-hint" id="pt-status-hint" dir="auto">لەسەر ئامێرێک کلیک بکە بۆ CLI / IP یان دوو ئامێر بەیەکەوە ببەستە</span>
+          <div class="pt-banner-actions">
+            <button type="button" id="pt-btn-open-selected" class="pt-open-btn" hidden data-i18n="ptOpenConfig">کردنەوەی CLI / IP</button>
+          </div>
+        </div>
+
+        <div class="pt-canvas" id="pt-canvas">
+          <svg class="pt-svg" id="pt-svg" viewBox="0 0 600 380" preserveAspectRatio="none"></svg>
+          <div class="pt-nodes-layer" id="pt-nodes-layer"></div>
+          <div class="pt-packet-actor" id="pt-packet-actor" hidden>
+            <span id="pt-packet-label">ICMP</span>
+          </div>
+        </div>
+
+        <div class="pt-pdu-strip" id="pt-pdu-strip">
+          <div class="pt-sim-controls" id="pt-sim-controls">
+            <button type="button" id="pt-btn-step" class="mini-btn accent">▶| Step</button>
+            <button type="button" id="pt-btn-play" class="mini-btn">▶ Auto</button>
+            <span class="pt-sim-detail" id="pt-sim-detail" dir="auto"></span>
+          </div>
+          <div class="pt-pdu-list" id="pt-pdu-list" dir="auto"></div>
+        </div>
+      </div>
+
+      <!-- Uncluttered 3-Category PT Device & Cable Dock -->
+      <div class="pt-dock">
+        <div class="pt-cat-tabs" id="pt-cat-tabs">
+          <button type="button" class="pt-cat-tab active" data-cat="network" data-i18n="ptCatNetwork">ئامێرەکانی تۆڕ</button>
+          <button type="button" class="pt-cat-tab" data-cat="end" data-i18n="ptCatEnd">کۆمپیوتەر و سێرڤەر</button>
+          <button type="button" class="pt-cat-tab" data-cat="cables" data-i18n="ptCatCables">کێبڵەکان</button>
+        </div>
+        <div class="pt-palette-items" id="pt-palette-items" dir="ltr"></div>
+      </div>
+    </section>
+
+    <!-- Windows 10 Desktop Simulator Workspace -->
+    <section class="win10-workspace" id="win10-workspace" hidden aria-label="Windows 10 Simulator" dir="ltr">
+      <div class="win10-desktop wp-classic" id="win10-desktop">
+        <div class="win10-night-overlay" id="win10-night-overlay" hidden></div>
+        <div class="win10-icons" id="win10-icons"></div>
+        <div class="win10-windows" id="win10-windows"></div>
+
+        <!-- Desktop Right-Click Context Menu -->
+        <div class="win10-context-menu" id="win10-context-menu" hidden>
+          <button type="button" data-ctx="refresh">🔄 Refresh</button>
+          <button type="button" data-ctx="new-folder">📁 New Folder</button>
+          <button type="button" data-ctx="cmd">⌨️ Open Command Prompt</button>
+          <button type="button" data-ctx="personalize">🎨 Personalize</button>
+        </div>
+
+        <!-- Windows 10 Start Menu -->
+        <div class="win10-start-menu" id="win10-start-menu" hidden>
+          <div class="win10-start-rail">
+            <span class="win10-rail-btn" title="Hama (Admin)">👤</span>
+            <span class="win10-rail-spacer"></span>
+            <button type="button" class="win10-rail-btn" id="win10-lock-btn" title="Lock Screen">🔒</button>
+            <button type="button" class="win10-rail-btn" onclick="document.getElementById('win10-start-menu').hidden=true" title="Close Start">⏻</button>
+          </div>
+          <div class="win10-start-list">
+            <div class="win10-start-heading">Apps</div>
+            <div id="win10-start-apps"></div>
+          </div>
+          <div class="win10-start-tiles-wrap">
+            <div class="win10-start-heading">Productivity</div>
+            <div class="win10-start-tiles" id="win10-start-tiles"></div>
+          </div>
+        </div>
+
+        <!-- Action Center Flyout -->
+        <div class="win10-action-center" id="win10-action-center" hidden></div>
+
+        <!-- Windows 10 Lock Screen -->
+        <div class="win10-lock-screen" id="win10-lock-screen" hidden>
+          <div class="win10-lock-time" id="win10-lock-clock">7:10</div>
+          <div class="win10-lock-date" id="win10-lock-date">Saturday, December 26</div>
+          <div class="win10-lock-user">
+            <div class="win10-lock-avatar">👤</div>
+            <div class="win10-lock-name">Hama</div>
+            <button type="button" class="win10-btn accent win10-unlock-btn" id="win10-unlock-btn">Sign in</button>
+          </div>
+        </div>
+
+        <!-- Windows 10 Taskbar -->
+        <div class="win10-taskbar">
+          <button type="button" class="win10-start-btn" id="win10-start-btn" title="Start" aria-label="Start">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3 5.5L10.5 4.4v7.1H3V5.5zm8.5-1.2L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7.1L3 18.5v-6zm8.5 0H21V21l-9.5-1.3v-7.2z"/>
+            </svg>
+          </button>
+          <div class="win10-search-box">
+            <span class="win10-search-ico">🔍</span>
+            <input type="text" id="win10-search-input" placeholder="Type here to search" autocomplete="off" />
+          </div>
+          <div class="win10-taskbar-apps" id="win10-taskbar-apps"></div>
+          <div class="win10-tray">
+            <span class="win10-tray-ico" title="Wi-Fi: Connected">📶</span>
+            <span class="win10-tray-ico" title="Speakers: 100%">🔊</span>
+            <div class="win10-tray-clock">
+              <span id="win10-clock">6:55 PM</span>
+              <span id="win10-date">12/26/2026</span>
+            </div>
+            <button type="button" class="win10-action-btn" id="win10-action-btn" title="Action Center">💬</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Creator Attribution & Telegram Link -->
     <footer class="creator-bar" id="creator-bar">
       <div class="creator-info">
@@ -359,6 +538,91 @@
     <div class="ac-list" id="ac-list"></div>
   </div>
 
+  <!-- Cisco Packet Tracer Device Configuration & CLI Modal -->
+  <div class="pt-modal-backdrop" id="pt-device-modal" hidden>
+    <div class="pt-modal" role="dialog" aria-modal="true" aria-labelledby="pt-modal-title">
+      <div class="pt-modal-header">
+        <div class="pt-modal-title-group">
+          <h3 id="pt-modal-title">Device0</h3>
+          <span class="pt-modal-sub" id="pt-modal-sub">Router</span>
+        </div>
+        <button type="button" id="pt-modal-close" class="ac-close-btn pt-modal-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="pt-modal-tabs" id="pt-modal-tabs">
+        <button type="button" class="pt-modal-tab active" data-pt-tab="cli">CLI (IOS)</button>
+        <button type="button" class="pt-modal-tab" data-pt-tab="config">Config (GUI)</button>
+        <button type="button" class="pt-modal-tab" data-pt-tab="ip">IP Config</button>
+        <button type="button" class="pt-modal-tab" data-pt-tab="cmd">CMD Prompt</button>
+        <button type="button" class="pt-modal-tab" data-pt-tab="services">Services</button>
+      </div>
+
+      <div class="pt-modal-body" dir="ltr">
+        <!-- Cisco IOS CLI Panel -->
+        <div class="pt-tab-panel" id="pt-panel-cli">
+          <pre class="pt-term-log" id="pt-cli-log"></pre>
+          <div class="pt-cli-chips" id="pt-cli-chips"></div>
+          <form class="pt-term-form" id="pt-cli-form">
+            <span class="pt-term-prompt" id="pt-cli-prompt">Router&gt;</span>
+            <input type="text" id="pt-cli-input" class="pt-term-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="enable / conf t / sh ip int br / ?" />
+            <button type="submit" class="run-input-send">↵</button>
+          </form>
+        </div>
+
+        <!-- Friendly GUI Config Panel -->
+        <div class="pt-tab-panel" id="pt-panel-config" hidden>
+          <div id="pt-config-fields" class="pt-form-grid"></div>
+        </div>
+
+        <!-- Desktop IP Config Panel -->
+        <div class="pt-tab-panel" id="pt-panel-ip" hidden>
+          <div class="pt-form-grid">
+            <div class="pt-radio-row">
+              <label><input type="radio" name="pt-ip-mode" id="pt-ip-static" value="static" checked /> Static</label>
+              <label><input type="radio" name="pt-ip-mode" id="pt-ip-dhcp" value="dhcp" /> DHCP (Auto)</label>
+            </div>
+            <label class="pt-field"><span>IPv4 Address</span><input type="text" id="pt-ip-addr" placeholder="192.168.1.10" /></label>
+            <label class="pt-field"><span>Subnet Mask</span><input type="text" id="pt-ip-mask" placeholder="255.255.255.0" /></label>
+            <label class="pt-field"><span>Default Gateway</span><input type="text" id="pt-ip-gw" placeholder="192.168.1.1" /></label>
+            <label class="pt-field"><span>DNS Server</span><input type="text" id="pt-ip-dns" placeholder="8.8.8.8" /></label>
+            <div class="pt-form-actions">
+              <button type="button" id="pt-ip-apply" class="primary-btn">Apply IP</button>
+              <span id="pt-ip-status" class="pt-ip-status"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop Command Prompt -->
+        <div class="pt-tab-panel" id="pt-panel-cmd" hidden>
+          <pre class="pt-term-log" id="pt-cmd-log"></pre>
+          <div class="pt-cli-chips" id="pt-cmd-chips"></div>
+          <form class="pt-term-form" id="pt-cmd-form">
+            <span class="pt-term-prompt">C:\&gt;</span>
+            <input type="text" id="pt-cmd-input" class="pt-term-input" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ping 192.168.1.20 / ipconfig / arp -a" />
+            <button type="submit" class="run-input-send">↵</button>
+          </form>
+        </div>
+
+        <!-- Server Services (DHCP / DNS) -->
+        <div class="pt-tab-panel" id="pt-panel-services" hidden>
+          <div class="pt-form-grid">
+            <label class="pop-row pop-toggle">
+              <span>DHCP Service</span>
+              <input type="checkbox" id="pt-srv-dhcp-on" />
+            </label>
+            <label class="pt-field"><span>Default Gateway</span><input type="text" id="pt-srv-gw" placeholder="192.168.50.1" /></label>
+            <label class="pt-field"><span>DNS Server</span><input type="text" id="pt-srv-dns" placeholder="8.8.8.8" /></label>
+            <label class="pt-field"><span>Start IP Address</span><input type="text" id="pt-srv-start" placeholder="192.168.50.10" /></label>
+            <label class="pt-field"><span>Subnet Mask</span><input type="text" id="pt-srv-mask" placeholder="255.255.255.0" /></label>
+            <div class="pt-form-actions">
+              <button type="button" id="pt-srv-save" class="primary-btn">Save DHCP Pool</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Container -->
   <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
 
@@ -370,6 +634,9 @@
   <script defer src="js/formatters/web.js"></script>
   <script defer src="js/runner.js"></script>
   <script defer src="js/autocomplete.js"></script>
+  <script defer src="js/packet-tracer.js"></script>
+  <script defer src="js/packet-tracer-ui.js"></script>
+  <script defer src="js/win10.js"></script>
   <script defer src="js/intro.js"></script>
   <script defer src="js/app.js"></script>
 </body>

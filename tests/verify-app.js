@@ -24,6 +24,10 @@ for (const icon of manifest.icons) {
   assert(fs.existsSync(path.join(rootDir, icon.src)), `Missing PWA icon: ${icon.src}`);
 }
 assert(fs.existsSync(path.join(rootDir, 'sw.js')), 'Missing offline Service Worker sw.js');
+const swCode = fs.readFileSync(path.join(rootDir, 'sw.js'), 'utf8');
+for (const m of swCode.matchAll(/'\.\/([^']+)'/g)) {
+  assert(fs.existsSync(path.join(rootDir, m[1])), `Missing sw.js precache asset: ${m[1]}`);
+}
 assert(html.includes('https://t.me/IT_Kurd0'), 'Expected Telegram link in index.html');
 assert(html.includes('لەلایەن حەمە دروستکراوە'), 'Expected creator credit in index.html');
 
@@ -99,10 +103,11 @@ const sandbox = {
   document: {
     documentElement: makeEl('html'),
     getElementById: getEl,
-    querySelector: (sel) => (sel === '.workbench' ? getEl('__workbench') : null),
+    querySelector: (sel) => (sel === '.workbench' ? getEl('__workbench') : sel === '.app-shell' ? getEl('__app_shell') : null),
     querySelectorAll: () => [],
     addEventListener: () => {},
     createElement: (tag) => makeEl(tag),
+    createElementNS: (_ns, tag) => makeEl(tag),
     createDocumentFragment: () => makeEl('frag'),
     body: makeEl('body')
   },
@@ -113,9 +118,31 @@ sandbox.window = sandbox.self;
 sandbox.self.localStorage = sandbox.localStorage;
 vm.createContext(sandbox);
 
-for (const scriptPath of ['js/i18n.js', 'js/samples.js', 'js/highlighter.js', 'js/formatters/vb6.js', 'js/formatters/web.js', 'js/runner.js', 'js/autocomplete.js', 'js/intro.js', 'js/app.js']) {
+for (const scriptPath of ['js/i18n.js', 'js/samples.js', 'js/highlighter.js', 'js/formatters/vb6.js', 'js/formatters/web.js', 'js/runner.js', 'js/autocomplete.js', 'js/packet-tracer.js', 'js/packet-tracer-ui.js', 'js/win10.js', 'js/intro.js', 'js/app.js']) {
   vm.runInContext(fs.readFileSync(path.join(rootDir, scriptPath), 'utf8'), sandbox);
 }
+
+// Verify Cisco PT UI initializes, loads student labs, and toggles workspace visibility cleanly
+sandbox.self.CodeRekPTUI.setVisible(true);
+assert.strictEqual(elCache.get('pt-workspace').hidden, false, 'Expected pt-workspace visible');
+sandbox.self.CodeRekPTUI.loadLab('routing');
+const ptNet = sandbox.self.CodeRekPTUI.getNetwork();
+assert(ptNet && ptNet.devices.length === 5, 'Expected Router Lab initialized with 5 devices');
+sandbox.self.CodeRekPTUI.setVisible(false);
+assert.strictEqual(elCache.get('pt-workspace').hidden, true, 'Expected pt-workspace hidden when switching back');
+
+// Verify Windows 10 Simulator initializes, toggles visibility, runs CMD & Calculator
+sandbox.self.CodeRekWin10UI.init({});
+sandbox.self.CodeRekWin10UI.setVisible(true);
+assert.strictEqual(elCache.get('win10-workspace').hidden, false, 'Expected win10-workspace visible');
+assert(sandbox.self.CodeRekWin10UI.executeCmd('ver').includes('10.0.19045'), 'Expected Windows 10 version from CMD');
+sandbox.self.CodeRekWin10UI.pressCalcKey('7');
+sandbox.self.CodeRekWin10UI.pressCalcKey('*');
+sandbox.self.CodeRekWin10UI.pressCalcKey('6');
+sandbox.self.CodeRekWin10UI.pressCalcKey('=');
+assert.strictEqual(sandbox.self.CodeRekWin10UI.getState().calc.display, '42', 'Expected Calculator 7*6=42');
+sandbox.self.CodeRekWin10UI.setVisible(false);
+assert.strictEqual(elCache.get('win10-workspace').hidden, true, 'Expected win10-workspace hidden when switching back');
 
 const intro = sandbox.self.CodeRekIntro;
 assert(intro && intro.isActive() === true, 'Expected motion graphics intro splash active on startup');

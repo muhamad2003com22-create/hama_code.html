@@ -3,6 +3,7 @@ const Formatters = require('../js/formatters/web.js');
 const Highlighter = require('../js/highlighter.js');
 const Runner = require('../js/runner.js');
 const Autocomplete = require('../js/autocomplete.js');
+const PT = require('../js/packet-tracer.js');
 
 let passed = 0;
 function test(name, fn) {
@@ -406,6 +407,70 @@ End Function`;
       const phpRes = await Runner.runCode('php', '<?php echo "Hello PHP"; ?><p>OK</p>');
       assert.strictEqual(phpRes.ok, true);
       assert(phpRes.logs.some((l) => l.value === 'Hello PHP'));
+    }],
+    ['Cisco Packet Tracer simulates LAN switching, IOS CLI routing, VLAN isolation, DHCP, and troubleshooting', async () => {
+      // 1. Simple LAN Ping populates Switch MAC table
+      const lan = PT.loadPresetLab('lan');
+      const lanPing = PT.simulatePing(lan, 'PC0', '192.168.1.20');
+      assert.strictEqual(lanPing.ok, true);
+      assert(Object.keys(PT.getDevice(lan, 'Switch0').macTable).length >= 1, 'Expected Switch0 MAC table populated');
+
+      // 2. Two-Router Topology configured purely with Cisco IOS CLI commands
+      const net = PT.createNetwork();
+      const r1 = PT.addDevice(net, 'router-1941', 200, 100, 'R1');
+      const r2 = PT.addDevice(net, 'router-1941', 400, 100, 'R2');
+      const pcA = PT.addDevice(net, 'pc', 100, 260, 'PCA');
+      const pcB = PT.addDevice(net, 'pc', 500, 260, 'PCB');
+      pcA.interfaces.FastEthernet0.ip = '192.168.1.10';
+      pcA.interfaces.FastEthernet0.mask = '255.255.255.0';
+      pcA.interfaces.FastEthernet0.gateway = '192.168.1.1';
+      pcB.interfaces.FastEthernet0.ip = '172.16.1.10';
+      pcB.interfaces.FastEthernet0.mask = '255.255.255.0';
+      pcB.interfaces.FastEthernet0.gateway = '172.16.1.1';
+      PT.connectDevices(net, pcA.id, r1.id, 'crossover', 'FastEthernet0', 'GigabitEthernet0/0');
+      PT.connectDevices(net, r1.id, r2.id, 'crossover', 'GigabitEthernet0/1', 'GigabitEthernet0/0');
+      PT.connectDevices(net, pcB.id, r2.id, 'crossover', 'FastEthernet0', 'GigabitEthernet0/1');
+
+      for (const cmd of [
+        'enable', 'conf t',
+        'int g0/0', 'ip add 192.168.1.1 255.255.255.0', 'no sh', 'exit',
+        'int g0/1', 'ip add 10.0.0.1 255.255.255.252', 'no sh', 'exit',
+        'ip route 172.16.1.0 255.255.255.0 10.0.0.2', 'end'
+      ]) {
+        PT.execIOSCommand(net, r1.id, cmd);
+      }
+      for (const cmd of [
+        'enable', 'conf t',
+        'int g0/0', 'ip add 10.0.0.2 255.255.255.252', 'no sh', 'exit',
+        'int g0/1', 'ip add 172.16.1.1 255.255.255.0', 'no sh', 'exit',
+        'ip route 192.168.1.0 255.255.255.0 10.0.0.1', 'end'
+      ]) {
+        PT.execIOSCommand(net, r2.id, cmd);
+      }
+      const routeOut = PT.execIOSCommand(net, r1.id, 'show ip route').output;
+      assert(routeOut.includes('S    172.16.1.0/24 [1/0] via 10.0.0.2'));
+      const multiHop = PT.execEndDeviceCommand(net, pcA.id, 'ping 172.16.1.10');
+      assert.strictEqual(multiHop.simulation.ok, true);
+      assert(multiHop.output.includes('Lost = 0'));
+
+      // 3. VLAN isolation
+      const vlanLab = PT.loadPresetLab('vlan');
+      assert.strictEqual(PT.simulatePing(vlanLab, 'PC0 (V10)', '10.0.0.2').ok, true);
+      assert.strictEqual(PT.simulatePing(vlanLab, 'PC0 (V10)', '10.0.0.3').ok, false);
+
+      // 4. DHCP Server Auto IP + Troubleshoot Lab Fix
+      const dhcpLab = PT.loadPresetLab('dhcp');
+      const renewRes = PT.execEndDeviceCommand(dhcpLab, 'PC0', 'ipconfig /renew');
+      assert(renewRes.output.includes('192.168.50.10'), 'Expected DHCP lease from Server');
+
+      const broken = PT.loadPresetLab('troubleshoot');
+      assert.strictEqual(PT.simulatePing(broken, 'PC0', 'Laptop0').ok, false);
+      PT.execIOSCommand(broken, 'Router0', 'en');
+      PT.execIOSCommand(broken, 'Router0', 'conf t');
+      PT.execIOSCommand(broken, 'Router0', 'int g0/1');
+      PT.execIOSCommand(broken, 'Router0', 'no sh');
+      PT.getDevice(broken, 'Laptop0').interfaces.FastEthernet0.gateway = '192.168.2.1';
+      assert.strictEqual(PT.simulatePing(broken, 'PC0', 'Laptop0').ok, true);
     }]
   ];
 

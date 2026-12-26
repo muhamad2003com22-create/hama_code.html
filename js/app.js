@@ -609,7 +609,54 @@
     if (state.pendingPromptCancel) {
       state.pendingPromptCancel();
     }
-    state.tabBuffers[state.selectedLang] = dom.inputEditor.value;
+    if (state.selectedLang !== 'pt' && state.selectedLang !== 'win10') {
+      state.tabBuffers[state.selectedLang] = dom.inputEditor.value;
+    }
+
+    const appShell = document.querySelector ? document.querySelector('.app-shell') : null;
+    if (lang === 'pt') {
+      state.selectedLang = 'pt';
+      dom.langPills.querySelectorAll('.lang-pill').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.lang === 'pt');
+      });
+      hideAutocomplete();
+      if (appShell && appShell.classList) {
+        appShell.classList.remove('is-win10-mode');
+        appShell.classList.add('is-pt-mode');
+      }
+      if (window.CodeRekWin10UI) window.CodeRekWin10UI.setVisible(false);
+      if (window.CodeRekPTUI) {
+        window.CodeRekPTUI.init({ notify: showToast });
+        window.CodeRekPTUI.setVisible(true);
+      }
+      return;
+    }
+
+    if (lang === 'win10') {
+      state.selectedLang = 'win10';
+      dom.langPills.querySelectorAll('.lang-pill').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.lang === 'win10');
+      });
+      hideAutocomplete();
+      if (appShell && appShell.classList) {
+        appShell.classList.remove('is-pt-mode');
+        appShell.classList.add('is-win10-mode');
+      }
+      if (window.CodeRekPTUI) window.CodeRekPTUI.setVisible(false);
+      if (window.CodeRekWin10UI) {
+        window.CodeRekWin10UI.init({ notify: showToast });
+        window.CodeRekWin10UI.setVisible(true);
+      }
+      return;
+    }
+
+    if (appShell && appShell.classList) {
+      appShell.classList.remove('is-pt-mode');
+      appShell.classList.remove('is-win10-mode');
+    }
+    if (window.CodeRekPTUI) window.CodeRekPTUI.setVisible(false);
+    if (window.CodeRekWin10UI) window.CodeRekWin10UI.setVisible(false);
+
     const nextCode = state.tabBuffers[lang] && state.tabBuffers[lang].trim()
       ? state.tabBuffers[lang]
       : (Starters[lang] || Samples[lang] || '');
