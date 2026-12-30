@@ -1,4 +1,4 @@
-const CACHE_NAME = 'coderek-pwa-v9';
+const CACHE_NAME = 'coderek-pwa-v22';
 
 const PRECACHE_ASSETS = [
   './',
@@ -48,6 +48,21 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.status === 200 && res.type === 'basic') {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then((c) => c || (req.mode === 'navigate' ? caches.match('./index.html') : undefined)))
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(req).then((cached) => {

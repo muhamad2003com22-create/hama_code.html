@@ -410,48 +410,110 @@
     <!-- Windows 10 Desktop Simulator Workspace -->
     <section class="win10-workspace" id="win10-workspace" hidden aria-label="Windows 10 Simulator" dir="ltr">
       <div class="win10-desktop wp-classic" id="win10-desktop">
+        <div class="win10-hero-beams" aria-hidden="true"></div>
         <div class="win10-night-overlay" id="win10-night-overlay" hidden></div>
+        <div class="win10-snap-preview" id="win10-snap-preview" hidden></div>
+        <div class="win10-marquee" id="win10-marquee" hidden></div>
         <div class="win10-icons" id="win10-icons"></div>
         <div class="win10-windows" id="win10-windows"></div>
 
+        <!-- Task View Overlay -->
+        <div class="win10-taskview" id="win10-taskview" hidden></div>
+
+        <!-- Alt+Tab Switcher Overlay -->
+        <div class="win10-alttab" id="win10-alttab" hidden></div>
+
         <!-- Desktop Right-Click Context Menu -->
         <div class="win10-context-menu" id="win10-context-menu" hidden>
-          <button type="button" data-ctx="refresh">🔄 Refresh</button>
-          <button type="button" data-ctx="new-folder">📁 New Folder</button>
-          <button type="button" data-ctx="cmd">⌨️ Open Command Prompt</button>
-          <button type="button" data-ctx="personalize">🎨 Personalize</button>
+          <button type="button" data-ctx="refresh"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:6px" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Refresh</button>
+          <button type="button" data-ctx="sort"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:6px" aria-hidden="true"><path d="M3 6h13M3 12h9M3 18h5"/><path d="M18 14v6m0 0l-2.5-2.5M18 20l2.5-2.5"/></svg>Sort by Name</button>
+          <button type="button" data-ctx="toggle-icons"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:6px" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Show/Hide Desktop Icons</button>
+          <div class="win10-ctx-sep"></div>
+          <button type="button" data-ctx="paste" id="win10-ctx-paste" disabled><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:6px" aria-hidden="true"><rect x="8" y="4" width="12" height="16" rx="2"/><path d="M16 4V2H6a2 2 0 0 0-2 2v12h2"/></svg>Paste <span class="win10-ctx-shortcut">Ctrl+V</span></button>
+          <button type="button" data-ctx="new-folder"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:6px" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z"/></svg>New Folder</button>
+          <button type="button" data-ctx="new-txt"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:6px" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>New Text Document</button>
+          <div class="win10-ctx-sep"></div>
+          <button type="button" data-ctx="cmd"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:6px" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>Open Command Prompt</button>
+          <button type="button" data-ctx="powershell"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:6px" aria-hidden="true"><polyline points="6 16 12 11 6 6"/><line x1="13" y1="17" x2="19" y2="17"/></svg>Open PowerShell</button>
+          <button type="button" data-ctx="display"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:6px" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Display settings</button>
+          <button type="button" data-ctx="personalize"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:6px" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>Personalize</button>
         </div>
+
+        <!-- Desktop Icon / Item Context Menu -->
+        <div class="win10-context-menu" id="win10-item-menu" hidden></div>
+
+        <!-- Properties Dialog -->
+        <div class="win10-props-modal" id="win10-props-modal" hidden></div>
 
         <!-- Windows 10 Start Menu -->
         <div class="win10-start-menu" id="win10-start-menu" hidden>
           <div class="win10-start-rail">
-            <span class="win10-rail-btn" title="Hama (Admin)">👤</span>
+            <button type="button" class="win10-rail-btn" id="win10-rail-user" title="Hama (Administrator)">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+            </button>
             <span class="win10-rail-spacer"></span>
-            <button type="button" class="win10-rail-btn" id="win10-lock-btn" title="Lock Screen">🔒</button>
-            <button type="button" class="win10-rail-btn" onclick="document.getElementById('win10-start-menu').hidden=true" title="Close Start">⏻</button>
+            <button type="button" class="win10-rail-btn" data-rail-app="explorer" title="Documents">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z"/></svg>
+            </button>
+            <button type="button" class="win10-rail-btn" data-rail-app="photos" title="Pictures">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-6 6-3-3-4 4"/></svg>
+            </button>
+            <button type="button" class="win10-rail-btn" data-rail-app="settings" title="Settings">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+            </button>
+            <button type="button" class="win10-rail-btn" id="win10-lock-btn" title="Lock Screen">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </button>
+            <button type="button" class="win10-rail-btn" id="win10-power-btn" title="Power">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v9"/><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/></svg>
+            </button>
+          </div>
+          <div class="win10-power-menu" id="win10-power-menu" hidden>
+            <button type="button" data-power="sleep"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:6px" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>Sleep</button>
+            <button type="button" data-power="lock"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:6px" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Lock</button>
+            <button type="button" data-power="restart"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:6px" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Restart</button>
           </div>
           <div class="win10-start-list">
-            <div class="win10-start-heading">Apps</div>
+            <div class="win10-start-heading">Recently added &amp; Apps</div>
             <div id="win10-start-apps"></div>
           </div>
           <div class="win10-start-tiles-wrap">
-            <div class="win10-start-heading">Productivity</div>
+            <div class="win10-start-heading">Life at a glance</div>
             <div class="win10-start-tiles" id="win10-start-tiles"></div>
           </div>
         </div>
 
-        <!-- Action Center Flyout -->
+        <!-- Action Center & Tray Flyouts -->
         <div class="win10-action-center" id="win10-action-center" hidden></div>
+        <div class="win10-tray-flyout" id="win10-tray-flyout" hidden></div>
 
         <!-- Windows 10 Lock Screen -->
         <div class="win10-lock-screen" id="win10-lock-screen" hidden>
-          <div class="win10-lock-time" id="win10-lock-clock">7:10</div>
-          <div class="win10-lock-date" id="win10-lock-date">Saturday, December 26</div>
+          <div class="win10-lock-top">
+            <div class="win10-lock-time" id="win10-lock-clock">7:10</div>
+            <div class="win10-lock-date" id="win10-lock-date">Saturday, December 26</div>
+          </div>
           <div class="win10-lock-user">
-            <div class="win10-lock-avatar">👤</div>
+            <div class="win10-lock-avatar">
+              <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+            </div>
             <div class="win10-lock-name">Hama</div>
             <button type="button" class="win10-btn accent win10-unlock-btn" id="win10-unlock-btn">Sign in</button>
           </div>
+          <div class="win10-lock-status">
+            <span title="Wi-Fi: Connected">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg>
+            </span>
+            <span title="Battery: 98%">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2"/><rect x="4.5" y="9.5" width="12" height="5" fill="currentColor"/></svg>
+            </span>
+          </div>
+        </div>
+
+        <!-- Sleep / Restart Overlay -->
+        <div class="win10-power-overlay" id="win10-power-overlay" hidden>
+          <div class="win10-boot-spinner" aria-hidden="true"></div>
+          <div class="win10-power-msg" id="win10-power-msg">Restarting...</div>
         </div>
 
         <!-- Windows 10 Taskbar -->
@@ -462,18 +524,40 @@
             </svg>
           </button>
           <div class="win10-search-box">
-            <span class="win10-search-ico">🔍</span>
+            <svg class="win10-search-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M20 20l-4-4"/>
+            </svg>
             <input type="text" id="win10-search-input" placeholder="Type here to search" autocomplete="off" />
           </div>
+          <button type="button" class="win10-taskview-btn" id="win10-taskview-btn" title="Task View" aria-label="Task View">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="4" y="5" width="12" height="10" rx="1.5"/>
+              <path d="M8 19h11a1.5 1.5 0 0 0 1.5-1.5V9"/>
+            </svg>
+          </button>
           <div class="win10-taskbar-apps" id="win10-taskbar-apps"></div>
           <div class="win10-tray">
-            <span class="win10-tray-ico" title="Wi-Fi: Connected">📶</span>
-            <span class="win10-tray-ico" title="Speakers: 100%">🔊</span>
-            <div class="win10-tray-clock">
+            <button type="button" class="win10-tray-btn" id="win10-tray-wifi" title="Network: CodeRek-5G" aria-label="Network">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg>
+            </button>
+            <button type="button" class="win10-tray-btn" id="win10-tray-vol" title="Speakers: 85%" aria-label="Volume">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </button>
+            <span class="win10-tray-ico" title="Battery: 98% (Plugged in)">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2"/><rect x="4.5" y="9.5" width="12" height="5" fill="currentColor"/></svg>
+            </span>
+            <button type="button" class="win10-tray-clock" id="win10-tray-clock" title="Click for Calendar">
               <span id="win10-clock">6:55 PM</span>
               <span id="win10-date">12/26/2026</span>
-            </div>
-            <button type="button" class="win10-action-btn" id="win10-action-btn" title="Action Center">💬</button>
+            </button>
+            <button type="button" class="win10-action-btn" id="win10-action-btn" title="Action Center" aria-label="Action Center">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </button>
+            <button type="button" class="win10-tray-btn" id="win10-fullscreen-btn" title="Toggle Fullscreen" aria-label="Fullscreen">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+            </button>
+            <button type="button" class="win10-show-desktop" id="win10-show-desktop" title="Show desktop" aria-label="Show desktop"></button>
           </div>
         </div>
       </div>

@@ -2478,7 +2478,15 @@ html, body {
 .win10-start-menu[hidden],
 .win10-action-center[hidden],
 .win10-context-menu[hidden],
-.win10-night-overlay[hidden] {
+.win10-night-overlay[hidden],
+.win10-snap-preview[hidden],
+.win10-marquee[hidden],
+.win10-taskview[hidden],
+.win10-power-menu[hidden],
+.win10-tray-flyout[hidden],
+.win10-power-overlay[hidden],
+.win10-icons[hidden],
+.win10-props-modal[hidden] {
   display: none !important;
 }
 
@@ -2492,8 +2500,8 @@ html, body {
 .win10-desktop {
   position: relative;
   width: 100%;
-  height: 600px;
-  min-height: 480px;
+  height: 640px;
+  min-height: 500px;
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid rgba(56, 189, 248, 0.25);
@@ -2505,9 +2513,9 @@ html, body {
 
 .win10-desktop.wp-classic {
   background:
-    radial-gradient(circle at 68% 35%, rgba(56, 189, 248, 0.55), transparent 45%),
-    radial-gradient(circle at 25% 75%, rgba(37, 99, 235, 0.45), transparent 50%),
-    linear-gradient(135deg, #041e42 0%, #0a4a8f 48%, #02142b 100%);
+    radial-gradient(circle at 60% 48%, rgba(14, 165, 233, 0.38) 0%, rgba(2, 132, 199, 0.16) 36%, transparent 65%),
+    radial-gradient(circle at 20% 80%, rgba(15, 23, 42, 0.9) 0%, transparent 60%),
+    linear-gradient(135deg, #020817 0%, #061c3d 48%, #020c1f 100%);
 }
 
 .win10-desktop.wp-dark {
@@ -2577,8 +2585,49 @@ html, body {
 }
 
 .win10-icon-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
   font-size: 1.7rem;
   line-height: 1;
+}
+
+.win10-svg-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.win10-icon-glyph .win10-svg-icon {
+  width: 36px;
+  height: 36px;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+}
+
+.win10-start-app-ico .win10-svg-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.win10-start-tile-ico .win10-svg-icon,
+.win10-start-tile .win10-svg-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.win10-tb-app .win10-svg-icon {
+  width: 19px;
+  height: 19px;
+}
+
+.win10-title-text .win10-svg-icon,
+.win10-exp-file-btn .win10-svg-icon {
+  width: 16px;
+  height: 16px;
 }
 
 .win10-icon-label {
@@ -3491,10 +3540,18 @@ html, body {
   opacity: 0.75;
 }
 
+.win10-desktop:fullscreen,
+.win10-desktop.is-fullscreen {
+  width: 100vw !important;
+  height: 100vh !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+}
+
 .win10-ms-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 12px;
   text-align: center;
 }
 
@@ -3502,23 +3559,48 @@ html, body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 12px 8px;
-  border: 1px solid transparent;
-  border-radius: 4px;
-  background: transparent;
+  gap: 5px;
+  padding: 16px 10px;
+  border: 1px solid rgba(148, 163, 184, 0.08);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.02);
   color: inherit;
   cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
 }
 
 .win10-ms-card:hover {
-  background: rgba(148, 163, 184, 0.14);
-  border-color: rgba(148, 163, 184, 0.28);
+  background: rgba(56, 189, 248, 0.1);
+  border-color: rgba(56, 189, 248, 0.35);
+  transform: translateY(-1px);
 }
 
 .win10-ms-card-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-size: 1.65rem;
-  margin-bottom: 2px;
+  margin-bottom: 4px;
+  color: #38bdf8;
+}
+
+.win10-ms-card-ico .win10-svg-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.win10-ms-nav-item .win10-svg-icon,
+.win10-ms-home-btn .win10-svg-icon,
+.win10-ms-stat-pill .win10-svg-icon,
+.win10-ms-search-ico .win10-svg-icon {
+  width: 16px;
+  height: 16px;
+  color: #38bdf8;
+}
+
+.win10-ms-avatar .win10-svg-icon {
+  width: 22px;
+  height: 22px;
 }
 
 .win10-ms-card-title {
@@ -3539,12 +3621,12 @@ html, body {
 }
 
 .win10-ms-sidebar {
-  padding: 12px 8px;
-  background: rgba(148, 163, 184, 0.08);
-  border-right: 1px solid rgba(148, 163, 184, 0.16);
+  padding: 14px 10px;
+  background: rgba(15, 23, 42, 0.55);
+  border-right: 1px solid rgba(148, 163, 184, 0.14);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .win10-ms-home-btn {
@@ -4324,5 +4406,1031 @@ html, body {
   .win10-msw-cell {
     width: 30px;
     height: 30px;
+  }
+}
+
+/* ============================================================
+   Windows 10 Realistic Enhancements
+   ============================================================ */
+.win10-hero-beams {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 0;
+}
+
+.win10-desktop.wp-classic .win10-hero-beams {
+  opacity: 1;
+  background-image:
+    linear-gradient(106deg, transparent 38%, rgba(56, 189, 248, 0.22) 52%, rgba(125, 211, 252, 0.06) 62%, transparent 74%),
+    linear-gradient(116deg, transparent 46%, rgba(186, 230, 253, 0.28) 55%, transparent 65%),
+    linear-gradient(96deg, transparent 50%, rgba(2, 132, 199, 0.34) 59%, transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 700'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23bae6fd' stop-opacity='0.65'/%3E%3Cstop offset='1' stop-color='%230284c7' stop-opacity='0.12'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%2338bdf8' stop-opacity='0.45'/%3E%3Cstop offset='1' stop-color='%230369a1' stop-opacity='0.05'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg opacity='0.85'%3E%3Cpolygon points='580,220 715,200 715,342 580,342' fill='url(%23g1)'/%3E%3Cpolygon points='732,197 920,168 920,342 732,342' fill='url(%23g1)'/%3E%3Cpolygon points='580,358 715,358 715,500 580,480' fill='url(%23g2)'/%3E%3Cpolygon points='732,358 920,358 920,532 732,503' fill='url(%23g2)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: cover, cover, cover, cover;
+  background-position: center;
+}
+
+.win10-icons.is-refreshing {
+  opacity: 0.2;
+  transition: opacity 0.12s ease;
+}
+
+.win10-window {
+  animation: win10PopIn 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes win10PopIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.win10-marquee {
+  position: absolute;
+  border: 1px solid #38bdf8;
+  background: rgba(0, 120, 212, 0.24);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.win10-snap-preview {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.14);
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(8px);
+  border-radius: 6px;
+  z-index: 450;
+  pointer-events: none;
+  transition: all 0.12s ease;
+}
+
+.win10-snap-preview.zone-left {
+  left: 6px;
+  top: 6px;
+  width: calc(50% - 9px);
+  height: calc(100% - 54px);
+}
+
+.win10-snap-preview.zone-right {
+  right: 6px;
+  top: 6px;
+  width: calc(50% - 9px);
+  height: calc(100% - 54px);
+}
+
+.win10-snap-preview.zone-top {
+  left: 6px;
+  top: 6px;
+  width: calc(100% - 12px);
+  height: calc(100% - 54px);
+}
+
+.win10-search-svg {
+  width: 14px;
+  height: 14px;
+  color: #475569;
+  flex-shrink: 0;
+}
+
+.win10-taskview-btn {
+  width: 36px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  color: #e2e8f0;
+  cursor: pointer;
+}
+
+.win10-taskview-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.win10-taskview-btn:hover,
+.win10-taskview-btn.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #38bdf8;
+}
+
+.win10-tb-app {
+  position: relative;
+  border-bottom: none;
+  border-radius: 2px;
+  background: transparent;
+}
+
+.win10-tb-app:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.win10-tb-app.is-open::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  bottom: 0;
+  height: 2px;
+  background: rgba(125, 211, 252, 0.85);
+  border-radius: 2px;
+}
+
+.win10-tb-app.active {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.win10-tb-app.active::after {
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #38bdf8;
+}
+
+.win10-tray-btn,
+.win10-tray-clock {
+  border: none;
+  background: transparent;
+  color: #f8fafc;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 3px;
+  font-size: 0.78rem;
+}
+
+.win10-tray-btn:hover,
+.win10-tray-btn.active,
+.win10-tray-clock:hover,
+.win10-tray-clock.active {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.win10-show-desktop {
+  width: 7px;
+  height: 42px;
+  border: none;
+  border-left: 1px solid rgba(148, 163, 184, 0.28);
+  background: transparent;
+  cursor: pointer;
+  margin-left: 2px;
+}
+
+.win10-show-desktop:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Start Menu Tiles & Power Menu */
+.win10-tile {
+  background: var(--tile-bg, #0078d4);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: transform 0.12s ease, border-color 0.12s ease, filter 0.12s ease;
+}
+
+.win10-tile:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+  filter: brightness(1.1);
+}
+
+.win10-tile.wide {
+  grid-column: span 2;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  height: 62px;
+}
+
+.win10-tile-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.win10-tile-sub {
+  font-size: 0.68rem;
+  opacity: 0.82;
+}
+
+.win10-power-menu {
+  position: absolute;
+  left: 46px;
+  bottom: 8px;
+  width: 145px;
+  padding: 5px;
+  background: rgba(15, 23, 42, 0.98);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 6px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  z-index: 620;
+}
+
+.win10-power-menu button {
+  padding: 7px 10px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #f8fafc;
+  text-align: left;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.win10-power-menu button:hover {
+  background: #0078d4;
+}
+
+/* Tray Flyouts */
+.win10-tray-flyout {
+  position: absolute;
+  right: 10px;
+  bottom: 48px;
+  width: 280px;
+  padding: 14px;
+  background: rgba(20, 26, 38, 0.96);
+  backdrop-filter: blur(22px);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 8px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+  z-index: 610;
+}
+
+.win10-fly-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.win10-fly-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.win10-wifi-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.win10-wifi-row.connected {
+  background: rgba(0, 120, 212, 0.25);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+}
+
+.win10-wifi-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.78rem;
+}
+
+.win10-wifi-meta small {
+  color: #94a3b8;
+  font-size: 0.7rem;
+}
+
+.win10-wifi-badge {
+  color: #38bdf8;
+  font-weight: 700;
+}
+
+.win10-fly-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.win10-vol-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.win10-vol-row input[type="range"] {
+  flex: 1;
+}
+
+.win10-vol-val {
+  width: 38px;
+  text-align: right;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.win10-cal-time {
+  font-size: 1.45rem;
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+.win10-cal-date {
+  font-size: 0.76rem;
+  color: #7dd3fc;
+  margin-bottom: 12px;
+}
+
+.win10-cal-month {
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.win10-cal-weekdays,
+.win10-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  text-align: center;
+  font-size: 0.72rem;
+}
+
+.win10-cal-weekdays {
+  color: #94a3b8;
+  margin-bottom: 4px;
+}
+
+.win10-cal-cell {
+  padding: 5px 0;
+  border-radius: 4px;
+}
+
+.win10-cal-cell:not(.empty):hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.win10-cal-cell.today {
+  background: #0078d4;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Task View Overlay */
+.win10-taskview {
+  position: absolute;
+  inset: 0 0 42px 0;
+  padding: 18px 22px;
+  background: rgba(10, 15, 28, 0.82);
+  backdrop-filter: blur(22px);
+  z-index: 480;
+  overflow-y: auto;
+}
+
+.win10-tv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.win10-tv-empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.88rem;
+}
+
+.win10-tv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+.win10-tv-card {
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(30, 41, 59, 0.85);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.win10-tv-card:hover,
+.win10-tv-card.active {
+  border-color: #38bdf8;
+  transform: translateY(-2px);
+}
+
+.win10-tv-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 10px;
+  background: rgba(15, 23, 42, 0.8);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.win10-tv-x {
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  cursor: pointer;
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+
+.win10-tv-x:hover {
+  background: #e81123;
+  color: #ffffff;
+}
+
+.win10-tv-preview {
+  height: 105px;
+  display: grid;
+  place-items: center;
+  font-size: 2.6rem;
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.6), rgba(30, 41, 59, 0.4));
+}
+
+/* Context Menu Separator & Lock / Power Overlays */
+.win10-ctx-sep {
+  height: 1px;
+  background: rgba(148, 163, 184, 0.2);
+  margin: 4px 6px;
+}
+
+.win10-lock-screen {
+  background:
+    radial-gradient(circle at 65% 35%, rgba(56, 189, 248, 0.42), transparent 50%),
+    linear-gradient(135deg, #041e42 0%, #0a4a8f 50%, #02142b 100%);
+}
+
+.win10-lock-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.win10-lock-status {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  display: flex;
+  gap: 12px;
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+.win10-power-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: #005a9e;
+  color: #ffffff;
+  font-size: 1.05rem;
+}
+
+.win10-power-overlay.is-sleep {
+  background: #020617;
+  cursor: pointer;
+}
+
+.win10-power-overlay.is-sleep .win10-boot-spinner {
+  display: none;
+}
+
+.win10-boot-spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: win10Spin 0.85s linear infinite;
+}
+
+@keyframes win10Spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Desktop Rename, Context Shortcuts & Properties Modal */
+.win10-context-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.win10-context-menu button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.win10-context-menu button.win10-ctx-danger:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.win10-ctx-shortcut {
+  font-size: 0.68rem;
+  color: #94a3b8;
+  margin-left: auto;
+}
+
+.win10-rename-input {
+  width: 72px;
+  padding: 2px 4px;
+  border: 1px solid #38bdf8;
+  border-radius: 3px;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 0.72rem;
+  text-align: center;
+  outline: none;
+}
+
+.win10-props-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 800;
+  display: grid;
+  place-items: center;
+  background: rgba(2, 6, 23, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+.win10-props-box {
+  width: 310px;
+  max-width: 92vw;
+  background: rgba(22, 28, 40, 0.98);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 6px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  color: #f1f5f9;
+}
+
+.win10-props-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: rgba(15, 23, 42, 0.9);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.win10-props-body {
+  padding: 14px;
+}
+
+.win10-props-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  font-size: 0.86rem;
+}
+
+.win10-props-ico {
+  font-size: 1.9rem;
+}
+
+.win10-props-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.78rem;
+}
+
+.win10-props-rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.win10-props-rows > div span:first-child {
+  color: #94a3b8;
+}
+
+.win10-props-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px 14px;
+  border-top: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+/* ============================================================
+   Professional Windows 10 Settings Enhancements
+   ============================================================ */
+.win10-ms-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  border-radius: 8px;
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  text-align: left;
+}
+
+.win10-ms-user-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.win10-ms-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 120, 212, 0.28);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  font-size: 1.15rem;
+}
+
+.win10-ms-uname {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.win10-ms-umeta {
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+.win10-ms-banner-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.win10-ms-stat-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.win10-ms-stat-pill:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.win10-ms-stat-pill strong {
+  display: block;
+  font-size: 0.75rem;
+}
+
+.win10-ms-stat-pill small {
+  display: block;
+  font-size: 0.66rem;
+  color: #94a3b8;
+}
+
+.win10-ms-card-panel {
+  padding: 14px 16px;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.win10-ms-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.win10-ms-switch-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.win10-ms-switch-ctrl input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.win10-ms-switch-track {
+  position: relative;
+  width: 38px;
+  height: 20px;
+  border-radius: 999px;
+  border: 1.5px solid #94a3b8;
+  background: transparent;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.win10-ms-switch-track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.win10-ms-switch-ctrl input:checked + .win10-ms-switch-track {
+  background: var(--win10-accent, #0078d4);
+  border-color: var(--win10-accent, #0078d4);
+}
+
+.win10-ms-switch-ctrl input:checked + .win10-ms-switch-track::after {
+  transform: translateX(18px);
+  background: #ffffff;
+}
+
+.win10-ms-switch-state {
+  width: 22px;
+  font-size: 0.76rem;
+  color: #94a3b8;
+}
+
+.win10-ms-monitor-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  margin-bottom: 14px;
+}
+
+.win10-ms-monitor {
+  width: 96px;
+  height: 58px;
+  border-radius: 4px;
+  border: 2px solid var(--win10-accent, #0078d4);
+  background: rgba(0, 120, 212, 0.25);
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.win10-ms-monitor-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.82rem;
+}
+
+.win10-ms-monitor-meta small {
+  color: #94a3b8;
+  font-size: 0.74rem;
+}
+
+.win10-ms-kv-list,
+.win10-ms-storage-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.79rem;
+}
+
+.win10-ms-kv-list > div,
+.win10-ms-storage-rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.win10-ms-kv-list > div span:first-child {
+  color: #94a3b8;
+}
+
+.win10-ms-net-diagram {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.win10-ms-net-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font-size: 1.25rem;
+}
+
+.win10-ms-net-node span {
+  font-size: 0.7rem;
+  color: #cbd5e1;
+}
+
+.win10-ms-net-line {
+  flex: 1;
+  height: 2px;
+  background: #4ade80;
+}
+
+.win10-ms-net-line.off {
+  background: #ef4444;
+  opacity: 0.6;
+}
+
+.win10-ms-preview-stage {
+  position: relative;
+  height: 112px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  overflow: hidden;
+  margin-bottom: 14px;
+  display: grid;
+  place-items: center;
+}
+
+.wp-preview-classic {
+  background: linear-gradient(135deg, #041e42 0%, #0a4a8f 50%, #02142b 100%);
+}
+
+.wp-preview-dark {
+  background: linear-gradient(145deg, #090d16 0%, #111827 55%, #030712 100%);
+}
+
+.wp-preview-sunset {
+  background: linear-gradient(135deg, #3b0764 0%, #9d174d 50%, #ea580c 100%);
+}
+
+.wp-preview-cyber {
+  background: linear-gradient(135deg, #041019 0%, #0b2438 55%, #061826 100%);
+}
+
+.win10-ms-preview-win {
+  width: 140px;
+  height: 62px;
+  border-radius: 4px;
+  background: #1e293b;
+  color: #f8fafc;
+  font-size: 0.7rem;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+}
+
+.win10-ms-preview-win.light {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.win10-ms-preview-win span {
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+
+.win10-ms-preview-bar {
+  height: 14px;
+}
+
+.win10-ms-preview-tb {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  background: rgba(15, 23, 42, 0.9);
+}
+
+.win10-ms-wp-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px;
+}
+
+.win10-ms-wp-thumb {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px;
+  border-radius: 6px;
+  border: 1.5px solid rgba(148, 163, 184, 0.25);
+  background: rgba(148, 163, 184, 0.08);
+  color: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+  text-align: left;
+}
+
+.win10-ms-wp-thumb.active {
+  border-color: var(--win10-accent, #0078d4);
+  background: rgba(0, 120, 212, 0.2);
+}
+
+.win10-ms-wp-swatch {
+  display: block;
+  width: 100%;
+  height: 40px;
+  border-radius: 4px;
+}
+
+.win10-ms-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.win10-ms-swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.win10-ms-swatch.active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px var(--win10-accent, #0078d4);
+}
+
+.win10-ms-apps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.win10-ms-app-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.win10-ms-app-ico {
+  font-size: 1.25rem;
+}
+
+.win10-ms-app-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+}
+
+.win10-ms-app-info small {
+  color: #94a3b8;
+  font-size: 0.68rem;
+}
+
+@media (max-width: 768px) {
+  .win10-desktop {
+    height: 76vh;
+    min-height: 440px;
+  }
+  .win10-window {
+    left: 6px !important;
+    top: 6px !important;
+    width: calc(100% - 12px) !important;
+    height: calc(100% - 12px) !important;
+  }
+  .win10-ms-subshell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .win10-ms-sidebar {
+    flex-direction: row;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    padding: 8px;
+  }
+  .win10-search-box {
+    display: none;
   }
 }
